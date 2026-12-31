@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f5d43">
+  <title>Chess Coach</title>
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chess Coach">
+</head>
+<body>
+  <main id="app">
+    <section id="home">
+      <div class="brand"><span id="brand-icon"></span><h1>Chess Coach</h1></div>
+      <p class="sub">Puzzles aimed at your own weaknesses.</p>
+      <div class="sync">
+        <button id="sync" class="btn">&#x21bb; Sync new games</button>
+        <button id="export" class="btn" hidden>&#x2913; Export progress</button>
+        <p id="sync-msg" class="sync-msg" aria-live="polite"></p>
+        <p id="install-tip" class="sync-msg" hidden>Tip: add this page to your home screen. Phones may clear the
+          progress of a site that is not installed after a few weeks unused.</p>
+      </div>
+      <button class="mode" data-mode="normal">
+        <span class="icon" data-icon="n"></span>
+        <span><strong>My weaknesses</strong><small>Your own mistakes and the tactics you miss most</small></span>
+      </button>
+      <button class="mode" id="show-courses">
+        <span class="icon" data-icon="b"></span>
+        <span><strong>Openings</strong><small>Learn your lines move by move, and the traps in them, as White or Black</small></span>
+      </button>
+      <button class="mode" data-mode="openings">
+        <span class="icon" data-icon="b"></span>
+        <span><strong>Opening puzzles</strong><small>Puzzles and traps from the openings you play</small></span>
+      </button>
+      <button class="mode" data-mode="blunders">
+        <span class="icon" data-icon="p"></span>
+        <span><strong>My blunders</strong><small>Positions from your games where you blundered: find a safe move</small></span>
+      </button>
+      <button class="mode" data-mode="punish">
+        <span class="icon" data-icon="q"></span>
+        <span><strong>Punish their blunders</strong><small>Your opponent blundered and you missed it: find the punishment</small></span>
+      </button>
+      <button class="mode" data-mode="choose">
+        <span class="icon" data-icon="r"></span>
+        <span><strong>Is this move safe?</strong><small>Two moves from your games, one of them your blunder: pick the safe one</small></span>
+      </button>
+      <button class="mode" id="show-stats">
+        <span class="icon" data-icon="k"></span>
+        <span><strong>My progress</strong><small>Is the training working? Your mistakes in real games, week by week</small></span>
+      </button>
+      <label class="count">Puzzles per session
+        <select id="count">
+          <option>5</option><option selected>10</option><option>20</option>
+        </select>
+      </label>
+      <p id="home-msg" class="home-msg"></p>
+    </section>
+
+    <section id="drill" hidden>
+      <div class="topbar">
+        <button id="menu" class="back" aria-label="Back to the menu">&larr; Menu</button>
+        <span id="label"></span>
+        <span id="progress"></span>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <p id="prompt"></p>
+      <p id="study" class="study" hidden></p>
+      <div id="board" role="grid" aria-label="Chess board"></div>
+      <div id="promo" hidden></div>
+      <div id="choices" class="choices" hidden></div>
+      <p id="message" class="banner" aria-live="polite"></p>
+      <p id="coach" class="coach" hidden></p>
+      <p id="link" class="gamelink" hidden><a target="_blank" rel="noopener">See this moment in your game &rarr;</a></p>
+      <nav class="actions">
+        <button id="hint" class="btn">Hint</button>
+        <button id="skip" class="btn">Show solution</button>
+        <button id="retry" class="btn" hidden>Try again</button>
+        <button id="next" class="btn primary" hidden>Next puzzle</button>
+      </nav>
+    </section>
+
+    <section id="stats" hidden>
+      <div class="topbar">
+        <button class="back" data-leave aria-label="Back to the menu">&larr; Menu</button>
+        <span class="title">My progress</span>
+      </div>
+      <p class="sub">Findable mistakes per game in your real games, last 12 weeks. Lower is better. Bars underneath: puzzles you drilled that week.</p>
+      <div id="stats-list"></div>
+    </section>
+
+    <section id="courses" hidden>
+      <div class="topbar">
+        <button class="back" data-leave aria-label="Back to the menu">&larr; Menu</button>
+        <span class="title">Openings</span>
+      </div>
+      <div class="sides" role="tablist">
+        <button class="side-tab" data-side="white" role="tab"><i class="w"></i>I play White</button>
+        <button class="side-tab" data-side="black" role="tab"><i class="b"></i>I play Black</button>
+      </div>
+      <p class="sub">The board plays your opponents' most common replies; you play your line. New lines are shown first, then they come back for review until you know them.</p>
+      <div id="course-list"></div>
+    </section>
+
+    <section id="summary" class="summary" hidden>
+      <h2>Session over</h2>
+      <p class="score" id="score"></p>
+      <p class="sub" id="score-text"></p>
+      <p class="sub">Missed puzzles come back tomorrow.</p>
+      <nav class="actions"><button class="btn primary" id="again">Back to start</button></nav>
+    </section>
+  </main>
+  <script src="static/pieces.js"></script>
+  <script src="static/local.js"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>
